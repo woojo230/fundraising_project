@@ -46,6 +46,11 @@ contract HelperConfig is Script {
     function getAnvilEthConfig() public returns (NetworkConfig memory) {
         // 1. Deploy the mocks
         // 2. REturn the mock address
+
+        if (activeNetworkConfig.priceFeed != address(0)) {
+            return activeNetworkConfig;
+        }
+
         vm.startBroadcast();
         MockV3Aggregator mockPriceFeed = new MockV3Aggregator(
             DECIMALS,
