@@ -29,4 +29,9 @@ contract FuneMeTest is Test {
         uint256 version = fundMe.getVersion();
         assertEq(version, 4);
     }
+
+    function testFundFailWithEnoughtETH() public {
+        vm.expectRevert();
+        fundMe.fund();
+    }
 }
