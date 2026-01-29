@@ -8,10 +8,15 @@ import {DeployFundMe} from "../script/DepolyFundMe.s.sol";
 contract FuneMeTest is Test {
     FundMe fundMe;
 
+    address USER = makeAddr("user");
+    uint256 constant SEND_VALUE = 0.1 ether;
+    uint256 constant START_VALUE = 0.5 ether;
+
     function setUp() external {
         // fundMe = new FundMe();
         DeployFundMe deployFundMe = new DeployFundMe();
         fundMe = deployFundMe.run();
+        vm.deal(USER, START_VALUE);
     }
 
     function testDemo() public view {
@@ -33,5 +38,12 @@ contract FuneMeTest is Test {
     function testFundFailWithEnoughtETH() public {
         vm.expectRevert();
         fundMe.fund();
+    }
+
+    function testFundUpdatesFundedDataStructure() public {
+        vm.prank(USER);
+        fundMe.fund{value: SEND_VALUE}();
+        uint256 amountFunded = fundMe.getAddressToAmountFunded(USER);
+        assertEq(amountFunded, SEND_VALUE);
     }
 }
